@@ -2,6 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07090f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Swish City">
 <title>Swish City</title>
 <style>
 :root{--o:#ff6a1a;--o2:#ff9a55;--b:#2ad4ff;--g:#39ff88;--r:#ff4d5a;--line:rgba(255,255,255,.09);
@@ -341,6 +345,7 @@ body.replay #xhair,body.replay #meter,body.replay #abil,body.replay #touch .tb:n
    <button class="btn" data-go="settings"><span class="ico">⚙</span>SETTINGS</button>
    <button class="btn" data-go="account"><span class="ico">👤</span>ACCOUNT</button>
    <button class="btn" data-act="tutStart"><span class="ico">🎓</span>TUTORIAL</button>
+   <a class="btn" href="https://forms.gle/GcCidLiYsaA4zsqH9" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">💬</span>FEEDBACK</a>
   </div>
 </div>
 
@@ -635,7 +640,7 @@ body.replay #xhair,body.replay #meter,body.replay #abil,body.replay #touch .tb:n
    <label style="display:none">REF VOICE TYPE</label><select class="vsel" style="display:none" id="sVoice" aria-label="Ref voice"></select>
    <label style="display:none">HIGHLIGHT REPLAYS</label><button class="tog" id="sReplay" aria-label="Highlight replays" style="display:none"></button>
   </div>
-  <div class="setBtns"><button class="btn sm" data-act="openSub" data-scr="keys">⌨ KEY BINDS</button><button class="btn sm" data-act="tlEdit">✋ EDIT TOUCH LAYOUT</button><button class="btn sm" data-act="tutStart">🎓 TUTORIAL</button><button class="btn sm" data-act="openSub" data-scr="codes">🎁 CODES</button><button class="btn sm" data-act="openSub" data-scr="account">👤 ACCOUNT</button></div>
+  <div class="setBtns"><button class="btn sm" data-act="openSub" data-scr="keys">⌨ KEY BINDS</button><button class="btn sm" data-act="tlEdit">✋ EDIT TOUCH LAYOUT</button><a class="btn sm" href="https://forms.gle/GcCidLiYsaA4zsqH9" target="_blank" rel="noopener" style="text-decoration:none">💬 SEND FEEDBACK</a><button class="btn sm" data-act="tutStart">🎓 TUTORIAL</button><button class="btn sm" data-act="openSub" data-scr="codes">🎁 CODES</button><button class="btn sm" data-act="openSub" data-scr="account">👤 ACCOUNT</button></div>
   <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn sm blu" data-act="showControls">VIEW CONTROLS</button><button class="btn sm red" data-act="resetAsk" id="resetBtn">RESET PROGRESS</button></div>
  </div>
 </div>
@@ -5135,6 +5140,22 @@ if(S.set.hand!=='l'&&S.set.hand!=='r')S.set.hand='r';if(!(S.set.tbs>=.9&&S.set.t
  for(const id in A14.pos){const[r,b]=A14.pos[id],w=A14.base[id]||66,h2=w/2,x=`calc((${r+h2}px * var(--g,1)) - ${h2}px + var(--sa{S}))`,y=`calc((${b+h2}px * var(--g,1)) - ${h2}px + var(--sab))`;
   css+=`#touch #${id}{right:${x.replace('{S}','r')};left:auto;bottom:${y}}#touch.lefty #${id}{left:${x.replace('{S}','l')};right:auto}`}
  css+='#touch.lefty #joy{left:auto;right:calc(26px + var(--sar))}';const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}
+// SHORT SCREENS (phones in landscape): tighter button layout so nothing overlaps the pause button or each other; tutorial card shrinks to a small strip at the top that never blocks touches.
+{const SP={tPost:[104,252],tShoot:[22,22],tJump:[142,18],tSprint:[146,100],tSteal:[30,142],tDrib:[104,178],tAbil:[180,178],tStance:[30,218],tPass:[224,18],tReq:[222,96],tScreen:[256,178]};let c='@media (max-height:440px){';
+ for(const id in SP){const[r,b]=SP[id],w=A14.base[id]||66,h2=w/2,x=`calc((${r+h2}px * var(--g,1)) - ${h2}px + var(--sa{S}))`,y=`calc((${b+h2}px * var(--g,1)) - ${h2}px + var(--sab))`;
+  c+=`html #touch #${id}{right:${x.replace('{S}','r')};left:auto;bottom:${y}}html #touch.lefty #${id}{left:${x.replace('{S}','l')};right:auto}`}
+ c+='#touch #joy{bottom:calc(14px + var(--sab))}';
+ c+='#tutBox{top:calc(6px + var(--sat));padding:5px 12px;gap:1px;border-radius:12px;background:rgba(10,13,22,.62);max-width:min(60vw,380px);pointer-events:none}#tutBox .tn{font-size:9px}#tutBox b{font-size:16px}#tutBox p{font-size:11px;line-height:1.25}#tutBox .tr{margin-top:3px;gap:6px}#tutBox .tr .btn{pointer-events:auto;min-height:34px;padding:4px 12px;font-size:12px}';
+ c+='body:has(#tutBox.on) #hud .bug{display:none}';
+ // phones: smaller HUD so you can see the court
+ c+='}@media (max-height:440px) and (pointer:coarse){#hud .bug{transform:translateX(-50%) skew(-6deg) scale(.58);transform-origin:50% 0;top:calc(2px + var(--sat))}#abil>div:not(#staW){display:none}#abil{top:auto;bottom:calc(6px + var(--sab));left:50%;right:auto;transform:translateX(-50%) scale(.8)}#crowdM{top:calc(var(--sat,0px) + 40px);transform:translateX(-50%) scale(.75)}#zoneChip{font-size:11px;padding:3px 8px;min-height:28px}#touch .tb{background:rgba(14,18,30,.28);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(255,255,255,.4);text-shadow:0 1px 3px #000}#touch #tShoot{background:rgba(255,106,26,.22);box-shadow:none}#joy{opacity:.6}';
+ const UP={tPost:[328,164],tShoot:[18,14],tJump:[136,10],tSprint:[138,90],tSteal:[24,132],tDrib:[100,164],tStance:[176,164],tAbil:[214,90],tPass:[218,10],tReq:[252,164],tScreen:[290,90]};
+ c+='}@media (max-height:340px){';
+ for(const id in UP){const[r,b]=UP[id],w=A14.base[id]||66,h2=w/2,x=`calc((${r+h2}px * var(--g,1)) - ${h2}px + var(--sa{S}))`,y=`calc((${b+h2}px * var(--g,1)) - ${h2}px + var(--sab))`;
+  c+=`html #touch #${id}{right:${x.replace('{S}','r')};left:auto;bottom:${y}}html #touch.lefty #${id}{left:${x.replace('{S}','l')};right:auto}`}
+ c+='#touch #joy{bottom:calc(8px + var(--sab))}';
+ c+='}#tutBox{pointer-events:none}#tutBox .tr,#tutBox .tr *{pointer-events:auto}';
+ const st2=document.createElement('style');st2.textContent=c;document.head.appendChild(st2)}
 function a14Apply(){const T=$('#touch');if(!T)return;const g=clamp(+S.set.tbs||1,.9,1.5);T.style.setProperty('--g',g);T.classList.toggle('lefty',S.set.hand==='l');
  const L=S.set.tl||{};for(const id of TL_IDS){const el=$('#'+id);if(!el)continue;const v=L[id],w=A14.base[id]||66,gg=id==='tPause'?1:g;el.style.setProperty('--s',Math.max((v&&v.s?v.s:1)*gg,A14.min/Math.min(w,66)))}// pause sits in the corner: never scaled past it
  const jy=$('#joy');if(jy&&!jy._a14)jy.classList.add('idle');A14.applied=(A14.applied||0)+1}
@@ -5663,6 +5684,69 @@ Object.assign(window.__hs,{LBT,REEL,openCrate,GFX,HL,ADP,PRF,TUT,redeem,exportCo
 Object.assign(window.__hs,{PS,passGo,TMr:TM,PLr:PL,X,CM,HZ,hzDraw,mailAdd,x8Make,cmAdd,renderPrestige,updateMenu:()=>updateMenu(),drawChart:()=>drawChart(),endGame:r=>endGame(r)});
 setTimeout(()=>{state='menu';showScreen('menu');updateMenu();emit('menu')},900);
 
+
+
+// ---------- X16: AUTO-SPRINT (touch), COACH MODE (team plays), CAREER HOT ZONES, CONTROLLER SUPPORT ----------
+// AUTO-SPRINT: on touch, pushing the stick to the edge sprints. Setting S.set.autoSpr (default on).
+if(S.set.autoSpr!==false)S.set.autoSpr=true;
+on('tick',()=>{if(state!=='playing'||!isTouch||!S.set.autoSpr)return;const full=Math.hypot(inp.mx,inp.mz)>.93;
+ if(full&&!inp.sprint){inp.sprint=true;inp._auto=true}else if(!full&&inp._auto){inp.sprint=false;inp._auto=false}const b=$('#tSprint');if(b&&inp._auto!==undefined)b.classList.toggle('on',!!inp.sprint)});
+function autoSprTxt(){return 'AUTO-SPRINT (PHONE): '+(S.set.autoSpr?'ON':'OFF')}
+{const tl=document.querySelector('[data-act="tlEdit"]');if(tl)tl.insertAdjacentHTML('afterend','<button class="btn sm" data-act="autoSpr" id="autoSprB">'+autoSprTxt()+'</button>')}
+ACTS.autoSpr=()=>{S.set.autoSpr=!S.set.autoSpr;if(!S.set.autoSpr&&inp._auto){inp.sprint=false;inp._auto=false}save();const b=$('#autoSprB');if(b)b.textContent=autoSprTxt();toast('Auto-sprint '+(S.set.autoSpr?'on: push the stick all the way to sprint':'off'))};
+
+// COACH MODE: call a play in Team Game. ISO clears teammates to the corners, SCREEN brings a pick & roll, POST sends your big to the block to seal.
+const COACH={play:null,t:0,big:null,lost:0};
+{const st=document.createElement('style');st.textContent='#coachR{position:absolute;left:calc(12px + var(--sal,0px));top:calc(var(--sat,0px) + 54px);display:none;gap:6px;pointer-events:auto;z-index:13}body.teamMode #coachR.live{display:flex}#coachR button{font-family:var(--f);letter-spacing:.06em;font-size:12px;min-height:44px;min-width:58px;padding:4px 8px;border-radius:12px;background:rgba(10,13,22,.6);border:1px solid rgba(255,255,255,.3);color:#fff}#coachR button.on{background:rgba(57,255,136,.4);border-color:#39ff88}@media (max-height:440px){#coachR{top:calc(var(--sat,0px) + 40px)}#coachR button{min-height:40px;font-size:11px;min-width:52px}}';document.head.appendChild(st);
+ document.body.insertAdjacentHTML('beforeend','<div id="coachR"><button data-pl="iso">ISO</button><button data-pl="screen">SCREEN</button><button data-pl="post">POST</button></div>');
+ $$('#coachR button').forEach(b=>b.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();coachCall(b.dataset.pl)}))}
+function coachUI(){$$('#coachR button').forEach(b=>b.classList.toggle('on',b.dataset.pl===COACH.play))}
+function coachCall(pl){if(!mode||!mode.team||state!=='playing')return;const ours=P.has||(TM.holder&&TM.holder.team==='h');if(!ours){hint('Call plays on offense',.8);return}
+ SFX.tick();if(pl==='screen'){COACH.play=null;coachUI();pnrCall();return}
+ COACH.play=pl;COACH.t=12;COACH.lost=0;COACH.big=null;
+ if(pl==='post'){let best=null,bs=-1;for(const b of TM.home){if(b.isP)continue;const s=(b.pers&&b.pers.k==='big'?5:0)+Math.random();if(s>bs){bs=s;best=b}}COACH.big=best;popC('POST UP','blue');hint(best?best.short.toUpperCase()+' posting up — pass it in':'No teammate to post',1.1)}
+ else{popC('ISO — CLEAR OUT','blue');hint('Teammates clearing out. Go to work.',1)}coachUI();emit('coach',pl)}
+window.__hsCoach=coachCall;
+const ISO_SP=[[-6.6,.9],[6.6,.9],[-5.4,6.4],[5.4,6.4]];
+const _tmSpaceC=tmSpace;
+tmSpace=function(b,dt){if(COACH.play&&b.team==='h'&&!b.isP&&!b.has&&!(b.act&&b.act.k==='pnr')&&mode&&mode.team){const R=tmAtk('h');
+  if(COACH.play==='post'&&b===COACH.big){const side=P.pos.x>=R.x?1:-1;const t=spotAt(R,[R.x+side*1.9,1.3]);return[t.x,t.z,1]}
+  const mates=TM.home.filter(m=>!m.isP&&m!==COACH.big),i=mates.indexOf(b);const sp=ISO_SP.map(s=>spotAt(R,[R.x+s[0],s[1]])).sort((a,c)=>Math.hypot(c.x-P.pos.x,c.z-P.pos.z)-Math.hypot(a.x-P.pos.x,a.z-P.pos.z));const t=sp[Math.max(0,i)%sp.length];return[t.x,t.z,1]}
+ return _tmSpaceC(b,dt)};
+on('tick',dt=>{const r=$('#coachR');const live=!!(mode&&mode.team&&state==='playing'&&!mode.tip);if(r)r.classList.toggle('live',live);if(!COACH.play)return;
+ COACH.t-=dt;const ours=P.has||(TM.holder&&TM.holder.team==='h')||(B.pass&&B.pass.from&&B.pass.from.team==='h');COACH.lost=ours?0:COACH.lost+dt;
+ if(COACH.t<=0||COACH.lost>.8||!live){COACH.play=null;COACH.big=null;coachUI()}});
+on('menu',()=>{COACH.play=null;coachUI()});on('end',()=>{COACH.play=null;coachUI()});
+addEventListener('keydown',e=>{if(state!=='playing'||e.repeat||!mode||!mode.team)return;const m={Digit1:'iso',Digit2:'screen',Digit3:'post'}[e.code];if(m){coachCall(m)}});
+
+// CAREER HOT ZONES: 15+ shots in a zone at 50%+ (42%+ from three) makes it a career hot zone: +3% on non-PERFECT releases there, all modes.
+function czn(){const x=X();if(!Array.isArray(x.czn)||x.czn.length!==9)x.czn=HZ_N.map(()=>[0,0]);return x.czn}
+function cznHot(i){const z=czn()[i];return z[1]>=15&&z[0]/z[1]>=(i>=4?.42:.5)}
+function cznRes(s,made){if(!s||s.by!=='p'||s.dunk||s.x==null)return;let i;try{i=hzOf(s.x,s.z)}catch(_){return}if(i==null||i<0||i>8)return;const was=cznHot(i),z=czn()[i];z[1]++;if(made)z[0]++;const now=cznHot(i);
+ if(now&&!was){popC('CAREER HOT ZONE: '+HZ_N[i]+' 🔥','orange');toast(HZ_N[i]+' is now a career hot zone (+3%)')}else if(was&&!now)toast(HZ_N[i]+' lost career hot zone status')}
+on('make',s=>cznRes(s,true));on('miss',s=>cznRes(s,false));
+{const _x8=x8Make;x8Make=function(ch,d,three){let c=_x8(ch,d,three);try{const i=hzOf(P.pos.x,P.pos.z);if(i!=null&&cznHot(i))c=clamp(c+.03,0,1)}catch(_){}return c}}
+{const _dc=drawChart;drawChart=function(){_dc();const L=$('#chartLeg');if(!L)return;const z=czn(),hot=HZ_N.filter((n,i)=>cznHot(i)),rows=z.map((v,i)=>HZ_N[i]+' '+(v[1]?Math.round(v[0]/v[1]*100)+'%':'—')+' ('+v[1]+')').join(' · ');
+ L.insertAdjacentHTML('beforeend',`<span style="grid-column:1/-1;margin-top:4px">🔥 Career hot zones (+3%): ${hot.join(', ')||'none yet — hit 50% on 15+ shots in a zone (42% from three)'}</span><span style="grid-column:1/-1;opacity:.7;font-size:11px">${rows}</span>`)}}
+
+// CONTROLLER SUPPORT (Xbox / PlayStation via the browser Gamepad API). Left stick move, right stick look,
+// A/✕ jump, X/□ or RT shoot (hold + release), B/○ steal, Y/△ dribble move, LB/L1 ability, RB/R1 pass, LT/L2 or L3 sprint, R3 call for ball,
+// D-pad ← ISO, ↑ SCREEN, → POST, Start/Options pause.
+const GP={prev:[],moved:false,on:false};
+function gpFire(id,down){const el=document.getElementById(id);if(!el)return;el.dispatchEvent(new PointerEvent(down?'pointerdown':'pointerup',{bubbles:false,cancelable:true,pointerId:900+id.length,pointerType:'touch'}))}
+addEventListener('gamepadconnected',e=>{GP.on=true;toast('🎮 Controller connected: '+String(e.gamepad.id).slice(0,28))});
+addEventListener('gamepaddisconnected',()=>{toast('🎮 Controller disconnected');inp.mx=inp.mz=0});
+on('tick',dt=>{if(!GP.on||!navigator.getGamepads)return;const pads=navigator.getGamepads();let g=null;for(const p of pads)if(p&&p.connected){g=p;break}if(!g)return;
+ const bt=i=>!!(g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>.5)),pr=GP.prev,edge=i=>bt(i)&&!pr[i],up=i=>!bt(i)&&pr[i];
+ if(edge(9)){if(state==='playing')gpFire('tPause',true);else if(state==='paused'&&typeof resumeGame==='function')resumeGame()}
+ if(state==='playing'){const dz=v=>Math.abs(v)<.18?0:v;const lx=dz(g.axes[0]||0),ly=dz(g.axes[1]||0),rx=dz(g.axes[2]||0),ry=dz(g.axes[3]||0);
+  if(lx||ly){inp.mx=clamp(lx,-1,1);inp.mz=clamp(ly,-1,1);GP.moved=true}else if(GP.moved){inp.mx=inp.mz=0;GP.moved=false}
+  if(rx||ry){P.yaw-=rx*Math.abs(rx)*3.2*dt*(S.set.sens||1);P.pitch=clamp(P.pitch-ry*Math.abs(ry)*2.2*dt*(S.set.sens||1)*(S.set.invY?-1:1),-1.3,1.35)}
+  const spr=bt(6)||bt(10);if(spr!==!!GP.spr){GP.spr=spr;inp.sprint=spr}
+  const map=[[0,'tJump'],[2,'tShoot'],[7,'tShoot'],[1,'tSteal'],[3,'tDrib'],[4,'tAbil'],[5,'tPass'],[11,'tReq']];
+  for(const[i,id]of map){if(i===7&&bt(2))continue;if(edge(i))gpFire(id,true);else if(up(i))gpFire(id,false)}
+  if(edge(14))coachCall('iso');if(edge(12))coachCall('screen');if(edge(15))coachCall('post')}
+ GP.prev=g.buttons.map((b,i)=>bt(i))});
 
 </script>
 </body></html>
